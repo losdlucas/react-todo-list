@@ -1,3 +1,5 @@
+import ButtonComponent from "./ButtonComponent";
+
 function FormComponent({
     texto, 
     adicionarTarefa, 
@@ -15,13 +17,13 @@ function FormComponent({
                         adicionarTarefa();
                     }
                 }}
-            ></input>
+            />
             <p className="digitado">Você digitou: {texto}</p>
 
-            <button onClick={adicionarTarefa}>Adicionar</button>
+            <ButtonComponent texto="Adicionar" onClick={adicionarTarefa} />
         </div>
 
-    )
+    );
 }
 
 export default FormComponent;

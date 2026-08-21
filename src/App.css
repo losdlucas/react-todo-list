@@ -6,14 +6,15 @@
 
 body {
     font-family: 'Times New Roman', Times, serif;
-    background-color: rgb(32, 32, 32);
+    background-color: rgb(252, 0, 0);
     color: white;
+    min-height: 100vh;
 }
 
 .container {
     width: 600px;
     margin: 40px auto;
-    background: white;
+    background: rgb(232, 230, 221);
     padding: 24px;
     color: black;
     border: 12px;
@@ -38,7 +39,7 @@ h1 {
 .formulario input {
     flex: 1;
     padding: 12px;
-    border: 1px solid #ccc;
+    border: 1px solid #ffffff;
     border-radius: 6px;
 }
 
@@ -62,14 +63,14 @@ button:hover {
     justify-content: space-between;
     align-items: center;
     padding: 12px;
-    border: 1px solid #eee;
+    border: 1px solid #ffffff;
     border-radius: 8px;
     margin-bottom: 10px;
 }
 
 .digitado {
     text-align: center;
-    color: #666;
+    color: #151010;
     margin-top: 10px;
     margin-bottom: 10px;
 }
@@ -86,6 +87,22 @@ button:hover {
 
 .vazio {
     text-align: center;
-    color: #666;
+    color: #0f0e0e;
     margin-top: 20px;
+}
+
+footer {
+    text-align: center;
+}
+
+.botao-limpar {
+    background-color: #d71920;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.botao-limpar:hover {
+    background-color: #a80f15;
+    transform: scale(1.03);
 }

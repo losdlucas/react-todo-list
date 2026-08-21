@@ -1,24 +1,27 @@
-import { useState, useEffect} from "react";
+import { useState, useEffect } from "react";
 import "./App.css";
 import FormComponent from "./components/FormComponent";
 import ListComponent from "./components/ListComponent";
+import HeaderComponent from "./components/HeaderComponent";
+import FooterComponent from "./components/FooterComponent";
+import ButtonComponent from "./components/ButtonComponent";
 
 function App() {
 
     const [texto, setTexto] = useState("");
     const [tarefas, setTarefas] = useState(
-            () =>   {            
-                const tarefasSalvas = localStorage.getItem(
-                        "tarefas"
+        () => {
+            const tarefasSalvas = localStorage.getItem(
+                "tarefas"
             )
-        return tarefasSalvas ? 
-            JSON.parse(tarefasSalvas) : [] 
+            return tarefasSalvas ?
+                JSON.parse(tarefasSalvas) : []
         }
     );
 
-    useEffect(  () => {
+    useEffect(() => {
         localStorage.setItem(
-            "tarefas", 
+            "tarefas",
             JSON.stringify(tarefas)
         )
     }, [tarefas])
@@ -60,7 +63,7 @@ function App() {
             (tarefa, indice) => {
                 if (indice === indiceSelecionado) {
                     return {
-                        ...tarefas,
+                        ...tarefa,
                         concluida: !tarefa.concluida
                     }
                 }
@@ -73,16 +76,7 @@ function App() {
 
     return (
         <div className="container">
-            <h1>Lista de Tarefas</h1>
-
-            <p className="digitado">Você digitou: {texto}</p>
-
-            <button onClick={adicionarTarefa}>Adicionar</button>
-
-            {
-                tarefas.length === 0 &&
-                <p className="vazio">Nenhuma tarefa cadastrada</p>
-            }
+            <HeaderComponent />
 
             <FormComponent
                 texto={texto}
@@ -90,38 +84,30 @@ function App() {
                 setTexto={setTexto}
             />
 
+
+            {tarefas.length === 0 && (
+                <p className="vazio">
+                    Nenhuma tarefa cadastrada
+                </p>
+            )}
+
+
             <ListComponent
                 tarefas={tarefas}
                 removerTarefa={removerTarefa}
                 concluirTarefa={concluirTarefa}
             />
 
-            <p className="digitado">Total de tarefas: {tarefas.length}</p>
+            <p className="digitado">
+                Total de tarefas: {tarefas.length}
+            </p>
 
-            <button onClick={limparTarefas}>Limpar Tarefas</button>
+            <ButtonComponent
+                texto="Limpar Tarefas"
+                onClick={limparTarefas}
+            />
 
-            <ul className="lista">
-                {tarefas.map((tarefa, indice) => (
-                    <li className="item" key={indice}>
-                        <span className={
-                            tarefa.concluida ? 'concluida' : ''
-                        }>{tarefa.texto}</span>
-
-                        <div className="acoes">
-                            <button onClick={() => concluirTarefa(indice)}>
-                                {tarefa.concluida ? 'Desfazer' : 'Concluir'}
-                            </button>
-
-                            <button onClick={() => removerTarefa(indice)}>
-                                X
-                            </button>
-                        </div>
-
-                    </li>
-                ))}
-            </ul>
-
-
+            <FooterComponent />
 
         </div>
     );
